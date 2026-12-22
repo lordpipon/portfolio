@@ -1,15 +1,10 @@
-"use client";
-import { motion, useReducedMotion } from "framer-motion";
 import {
   Github,
   ArrowUpRight,
   ArrowDown,
   ArrowUp,
-  Search,
-  Terminal,
   Gamepad2,
   Monitor,
-  Clapperboard,
   Youtube,
   Music2,
   MapPin,
@@ -21,7 +16,14 @@ import { StudioCallout } from "@/components/studio-callout";
 
 const projects = [
   {
-    num: "01",
+    title: "Catplay",
+    description: "A cryptocurrency market simulator forked from outpoot/rugplay.",
+    tags: ["Simulation", "Web"],
+    href: "https://github.com/lordpipon/catplay",
+    liveHref: "https://catplay.org",
+    visual: "cat",
+  },
+  {
     title: "Server Sway Dotfiles",
     description:
       "My personal Sway window manager configuration and dotfiles for a minimal, tiling-based Linux setup.",
@@ -32,25 +34,6 @@ const projects = [
     visual: "sway",
   },
   {
-    num: "02",
-    title: "Catplay",
-    description: "A fork of outpoot/rugplay.",
-    tags: ["Project"],
-    href: "https://github.com/lordpipon/catplay",
-    liveHref: "https://catplay.org",
-    visual: "cat",
-  },
-  {
-    num: "catmash",
-    title: "Catmash",
-    description:
-      "A multiplayer video editor where players create videos together on a shared timeline.",
-    tags: ["Video", "Multiplayer", "Web"],
-    href: "https://github.com/lordpipon/catmash",
-    visual: "film",
-  },
-  {
-    num: "03",
     title: "GoDucky",
     description: "An open-source command-line tool.",
     tags: ["CLI", "Tool"],
@@ -59,7 +42,6 @@ const projects = [
     visual: "terminal",
   },
   {
-    num: "04",
     title: "Darkian Linux",
     description: "An organization for Darkian Linux and related projects.",
     tags: ["Linux", "Organization"],
@@ -68,7 +50,6 @@ const projects = [
     visual: "computer",
   },
   {
-    num: "05",
     title: "Darkian Search",
     description: "A search engine by Darkian Linux.",
     tags: ["Search", "Web"],
@@ -89,13 +70,6 @@ const minecraftTimeline = [
 ];
 
 export default function Home() {
-  const reduced = useReducedMotion();
-  const reveal = {
-    initial: reduced ? (false as const) : { opacity: 0, y: 20 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, amount: 0.12 },
-    transition: { duration: 0.6 },
-  };
   return (
     <>
       <a href="#main" className="skip-link">
@@ -104,6 +78,10 @@ export default function Home() {
       <Topbar />
       <main id="main" className="portfolio-shell">
         <section id="home" className="hero">
+          <div className="hero-atmosphere" aria-hidden="true">
+            <div className="hero-grid" />
+            <div className="hero-dust" />
+          </div>
           <p className="hero-location">
             <MapPin size={14} /> Based in Czech Republic
           </p>
@@ -115,11 +93,7 @@ export default function Home() {
           <div className="hero-composition">
             <div className="hero-copy">
               <h2>
-                minecraft servers.
-                <br />
-                linux.
-                <br />
-                <span>small tools.</span>
+                Minecraft servers, Linux, and small tools.
               </h2>
               <p>
                 I build servers, write configs, and make things I want to use.
@@ -132,19 +106,6 @@ export default function Home() {
                   contact <ArrowUpRight size={17} />
                 </Link>
               </div>
-              <div className="identity-note">
-                <Image
-                  src="/pfp.png"
-                  alt="lordpipon's cat avatar"
-                  width={34}
-                  height={34}
-                />
-                <span>
-                  Linux user.
-                  <br />
-                  Minecraft server developer.
-                </span>
-              </div>
             </div>
           </div>
         </section>
@@ -152,11 +113,7 @@ export default function Home() {
         <section id="projects" className="work-section">
           <div className="section-heading">
             <div className="work-heading">
-              <h2>
-                selected work
-                <span> / {String(projects.length).padStart(2, "0")}</span>
-              </h2>
-              <p>my projects</p>
+              <h2>Selected work</h2>
             </div>
             <a
               className="text-link"
@@ -167,67 +124,78 @@ export default function Home() {
               GitHub <ArrowUpRight size={15} />
             </a>
           </div>
-          {projects.map((project, i) => (
-            <motion.article
-              key={project.num}
-              {...reveal}
-              className={`work-item work-item-${i}`}
-            >
-              <span className="work-number">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <div className="work-visual" aria-hidden="true">
-                {project.visual === "sway" ? (
-                  <div className="sway-layout">
-                    <div />
-                    <div />
-                    <div />
-                  </div>
-                ) : project.visual === "cat" ? (
-                  <div className="pixel-cat">
-                    <i />
-                    <i />
-                    <b />
-                    <b />
-                  </div>
-                ) : project.visual === "terminal" ? (
-                  <Terminal size={62} strokeWidth={1} />
-                ) : project.visual === "computer" ? (
-                  <Monitor size={76} strokeWidth={1} />
-                ) : project.visual === "film" ? (
-                  <Clapperboard size={70} strokeWidth={1} />
-                ) : (
-                  <Search size={70} strokeWidth={1} />
-                )}
-              </div>
-              <div className="work-info">
-                <div className="work-tags">{project.tags.join(" / ")}</div>
-                <h3>{project.title}</h3>
-                <p>{project.description}</p>
-                <div className="work-links">
-                  {project.liveHref && (
+          <div className="work-grid">
+            {projects.map((project) => (
+              <article key={project.title} className={`work-item work-item-${project.visual}`}>
+                <div className="work-visual">
+                  {project.visual === "sway" ? (
+                    <div className="sway-layout" aria-hidden="true">
+                      <div />
+                      <div />
+                      <div />
+                    </div>
+                  ) : project.visual === "cat" ? (
+                    <Image
+                      className="project-preview"
+                      src="/projects/catplay.png"
+                      alt="Catplay market simulator interface"
+                      fill
+                      sizes="(max-width: 700px) 100vw, 700px"
+                    />
+                  ) : project.visual === "terminal" ? (
+                    <Image
+                      className="project-preview"
+                      src="/projects/goducky.png"
+                      alt="GoDucky chat prompt in Windows Terminal"
+                      fill
+                      sizes="(max-width: 700px) 100vw, 550px"
+                    />
+                  ) : project.visual === "computer" ? (
+                    <Monitor size={76} strokeWidth={1} aria-hidden="true" />
+                  ) : (
+                    <Image
+                      className="project-preview"
+                      src="/projects/darkian-search.png"
+                      alt="Darkian Search homepage with its search bar"
+                      fill
+                      sizes="(max-width: 700px) 100vw, 550px"
+                    />
+                  )}
+                </div>
+                <div className="work-info">
+                  <div className="work-tags">{project.tags.join(" / ")}</div>
+                  <h3>{project.title}</h3>
+                  <p>{project.description}</p>
+                  <div className="work-links">
+                    {project.liveHref && (
+                      <a
+                        href={project.liveHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Visit ${project.title}`}
+                      >
+                        {project.liveLabel ?? "Visit project"}{" "}
+                        <ArrowUpRight size={16} />
+                      </a>
+                    )}
                     <a
-                      href={project.liveHref}
+                      href={project.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`Visit ${project.title}`}
+                      aria-label={`View ${project.title} source code`}
                     >
-                      {project.liveLabel ?? "Visit project"}{" "}
-                      <ArrowUpRight size={16} />
+                      <Github size={14} /> source
                     </a>
-                  )}
-                  <a
-                    href={project.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`View ${project.title} source code`}
-                  >
-                    <Github size={14} /> source
-                  </a>
+                    {project.visual === "cat" && (
+                      <a href="/projects/catplay-market.png" target="_blank" rel="noopener noreferrer">
+                        Screenshot <ArrowUpRight size={14} />
+                      </a>
+                    )}
+                  </div>
                 </div>
-              </div>
-            </motion.article>
-          ))}
+              </article>
+            ))}
+          </div>
           <a
             className="more-projects"
             href="https://github.com/lordpipon"
@@ -239,7 +207,7 @@ export default function Home() {
           </a>
         </section>
 
-        <motion.section {...reveal} id="about" className="about-section">
+        <section id="about" className="about-section">
           <div className="section-heading">
             <h2>about</h2>
           </div>
@@ -263,7 +231,7 @@ export default function Home() {
               </Link>
             </div>
           </div>
-        </motion.section>
+        </section>
 
         <section className="videos-section" aria-labelledby="videos-heading">
           <div className="section-heading">
@@ -362,14 +330,14 @@ export default function Home() {
           </div>
           <div className="timeline">
             {minecraftTimeline.map((entry) => (
-              <motion.div key={entry.year} {...reveal} className="timeline-row">
+              <div key={entry.year} className="timeline-row">
                 <span>{entry.year}</span>
                 <div>
                   {entry.servers.map((server) => (
                     <span key={server}>{server}</span>
                   ))}
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </section>
