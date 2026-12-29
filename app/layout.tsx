@@ -1,9 +1,17 @@
 import type { Metadata } from "next";
+import { Onest } from "next/font/google";
 
 import { ThemeProvider } from "@/components/theme-provider";
 
 import "./globals.css";
 import { DepthEffects } from "@/components/depth-effects";
+import { DustField } from "@/components/dust-field";
+
+const onest = Onest({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-onest",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: {
@@ -21,7 +29,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className="min-h-screen bg-background font-sans antialiased"
+        className={`${onest.variable} min-h-screen font-sans antialiased`}
       >
         <ThemeProvider
           attribute="class"
@@ -29,6 +37,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
+          <DustField />
           <DepthEffects />
           {children}
         </ThemeProvider>

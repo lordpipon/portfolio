@@ -85,18 +85,20 @@ export default function ContactPage() {
       </a>
       <Topbar />
       <main id="main" className="portfolio-shell">
-        <section id="socials" className="contact-page page-enter">
-          <div className="contact-banner">
-            <span>Contact</span>
-            <h1>
-              Say hello<span>.</span>
-            </h1>
+        <section id="socials" className="contact-page">
+          <div className="contact-banner" data-dust-stage>
+            <h1 data-dust-word>Say hello.</h1>
+          </div>
+          <div className="contact-intro">
             <p>
               Email me about a project, or find me on one of the platforms
               below.
             </p>
-            <a className="contact-email" href="mailto:lordpipon@gmail.com">
-              lordpipon@gmail.com <ArrowUpRight />
+            <a
+              className="btn btn-primary btn-large"
+              href="mailto:lordpipon@gmail.com"
+            >
+              <Mail size={18} /> lordpipon@gmail.com
             </a>
           </div>
           <div className="social-grid">
@@ -108,6 +110,7 @@ export default function ContactPage() {
                   ? { target: "_blank", rel: "noopener noreferrer" }
                   : {})}
                 className="social-card"
+                data-glow
               >
                 <social.icon size={19} />
                 <span>
@@ -121,7 +124,7 @@ export default function ContactPage() {
         </section>
         <StudioCallout />
         <footer>
-          <Link href="/" className="text-link">
+          <Link href="/" className="btn btn-secondary btn-small">
             <ArrowLeft size={15} /> Back to portfolio
           </Link>
           <p>lordpipon.</p>

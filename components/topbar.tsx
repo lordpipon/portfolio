@@ -2,15 +2,16 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 const links = [
-  { label: "home", href: "#home" },
-  { label: "work", href: "#projects" },
-  { label: "about", href: "#about" },
-  { label: "contact", href: "/contact" },
+  { label: "Work", href: "#projects" },
+  { label: "About", href: "#about" },
+  { label: "Tools", href: "#skills" },
+  { label: "Servers", href: "#servers" },
 ];
 
 export function Topbar() {
@@ -41,7 +42,7 @@ export function Topbar() {
           window.innerHeight + window.scrollY >=
           document.documentElement.scrollHeight - 4
         )
-          current = "#about";
+          current = "#servers";
         setActive(current);
       });
     };
@@ -73,6 +74,7 @@ export function Topbar() {
             className="wordmark"
             onClick={() => setOpen(false)}
           >
+            <Image src="/pfp.png" alt="" width={28} height={28} />
             lordpipon
           </Link>
           <div className="desktop-links">
@@ -89,6 +91,13 @@ export function Topbar() {
           </div>
           <div className="nav-controls">
             <ThemeToggle />
+            <Link
+              href="/contact"
+              className="btn btn-primary btn-small"
+              aria-current={pathname === "/contact" ? "page" : undefined}
+            >
+              Contact
+            </Link>
             <button
               ref={toggleRef}
               type="button"
@@ -105,7 +114,7 @@ export function Topbar() {
         {open && (
           <div
             id="mobile-navigation"
-            className="grid gap-1 border-t border-border py-3 sm:hidden"
+            className="mobile-links"
           >
             {links.map((link) => (
               <Link
