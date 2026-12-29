@@ -1,0 +1,288 @@
+/* Black and white, with five accents. Each accent has a version per theme. */
+:root {
+  color-scheme: light;
+  --background: #f1f1ef;
+  --foreground: #131315;
+  --soft: #56565e;
+  --line: rgb(0 0 0 / 0.11);
+  --card-solid: #ffffff;
+  --card: linear-gradient(160deg, #ffffff, #f9f9f7);
+  --card-edge:
+    inset 0 0 0 1px rgb(0 0 0 / 0.07), 0 1px 2px rgb(0 0 0 / 0.04), 0 24px 44px -34px rgb(0 0 0 / 0.35);
+  --panel: linear-gradient(150deg, #ffffff, #f4f4f1);
+  --well: #ececea;
+  --glow-light: rgb(0 0 0 / 0.035);
+  --haze: rgb(255 255 255 / 0.9);
+  --gold: #e2a000;
+  --coral: #e2422c;
+  --pink: #e24a92;
+  --violet: #7452e0;
+  --green: #0f9d5c;
+}
+.dark {
+  color-scheme: dark;
+  --background: #08080a;
+  --foreground: #f5f5f3;
+  --soft: #a5a5ad;
+  --line: rgb(255 255 255 / 0.1);
+  --card-solid: #131316;
+  --card: linear-gradient(160deg, rgb(255 255 255 / 0.095), rgb(255 255 255 / 0.03) 58%, rgb(255 255 255 / 0.05));
+  --card-edge:
+    inset 0 1px 0 rgb(255 255 255 / 0.1), inset 0 0 0 1px rgb(255 255 255 / 0.07), 0 30px 50px -36px #000;
+  --panel: linear-gradient(150deg, #17171a, #0e0e10 55%, #1b1b1f);
+  --well: rgb(0 0 0 / 0.42);
+  --glow-light: rgb(255 255 255 / 0.075);
+  --haze: rgb(255 255 255 / 0.075);
+  --gold: #ffce3f;
+  --coral: #ff6b57;
+  --pink: #ff9fd0;
+  --violet: #a78bfa;
+  --green: #45e08f;
+}
+.branded {
+  --brand: var(--on-light);
+}
+.dark .branded {
+  --brand: var(--on-dark);
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+  html {
+    background: var(--background);
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+  }
+  html.lenis {
+    scroll-behavior: auto;
+  }
+  body {
+    position: relative;
+    min-height: 100svh;
+    overflow-x: clip;
+    color: var(--foreground);
+  }
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 4px;
+  }
+  ::selection {
+    background: var(--gold);
+    color: #131315;
+  }
+}
+
+.shell {
+  position: relative;
+  z-index: 1;
+  width: min(1240px, calc(100% - 64px));
+  margin: 0 auto;
+}
+/* As tall as the page, so the canvas inside can travel along with it. */
+.dot-field {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+.dot-field canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+}
+/* Soft light in the dark, drifting very slowly. */
+.glow {
+  position: fixed;
+  inset: -20vmax;
+  pointer-events: none;
+  background:
+    radial-gradient(38vmax 30vmax at 34% 26%, var(--haze), transparent 70%),
+    radial-gradient(34vmax 34vmax at 80% 62%, var(--haze), transparent 70%);
+}
+.only-heard {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 20px;
+  z-index: 110;
+  border-radius: 99px;
+  background: var(--foreground);
+  color: var(--background);
+  padding: 14px 20px;
+}
+.skip-link:focus {
+  top: 16px;
+}
+
+.section {
+  padding-top: clamp(110px, 13vw, 190px);
+}
+.section-head {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 28px 72px;
+  align-items: end;
+  margin-bottom: clamp(34px, 4.4vw, 60px);
+}
+.section-title {
+  font-family: var(--font-unbounded), var(--font-onest), sans-serif;
+  font-size: clamp(31px, 4.7vw, 66px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.section-note {
+  max-width: 440px;
+  color: var(--soft);
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.section-note p + p {
+  margin-top: 16px;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--card);
+  box-shadow: var(--card-edge);
+}
+/* The light that follows the mouse across a card. */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--glow-x, 50%) var(--glow-y, 0),
+    color-mix(in srgb, var(--accent, var(--brand, transparent)) 16%, var(--glow-light)),
+    transparent 72%
+  );
+  opacity: 0;
+  transition: opacity 0.35s;
+  pointer-events: none;
+}
+.card:hover::before {
+  opacity: 1;
+}
+.corner-arrow {
+  position: absolute;
+  top: 26px;
+  right: 26px;
+  color: var(--soft);
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1),
+    color 0.3s;
+}
+a:hover > .corner-arrow,
+a:hover .social-top .corner-arrow {
+  color: var(--foreground);
+  transform: translate(3px, -3px);
+}
+
+.site-footer {
+  padding-top: 90px;
+}
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px 60px;
+}
+.footer-row strong,
+.footer-row span {
+  display: block;
+}
+.footer-row strong {
+  font-size: 17px;
+  font-weight: 600;
+}
+.footer-row span {
+  margin-top: 5px;
+  color: var(--soft);
+  font-size: 16px;
+}
+.footer-row nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  max-width: 680px;
+}
+.footer-row nav a {
+  padding: 4px 0;
+  color: var(--soft);
+  font-size: 16px;
+  transition: color 0.2s;
+}
+.footer-row nav a:hover {
+  color: var(--foreground);
+}
+/* The name again, as wide as the page. */
+.footer-name {
+  display: grid;
+  place-items: center;
+  margin: 64px calc(50% - 50vw) 0;
+  padding-bottom: 34px;
+  overflow: hidden;
+}
+
+.lost {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 26px;
+  min-height: 100svh;
+  padding: 40px 0;
+  text-align: center;
+}
+.lost-stage {
+  display: grid;
+  place-items: center;
+  min-height: 300px;
+}
+.lost p {
+  color: var(--soft);
+  font-size: 19px;
+}
+
+@media (max-width: 860px) {
+  .section-head {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .shell {
+    width: calc(100% - 36px);
+  }
+  .card {
+    border-radius: 24px;
+  }
+  .site-footer {
+    padding-top: 64px;
+  }
+  .footer-name {
+    margin-top: 40px;
+    padding-bottom: 24px;
+  }
+}

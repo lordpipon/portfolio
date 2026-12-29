@@ -1,49 +1,40 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import { useTheme } from "next-themes";
-import { Monitor, Moon, Sun } from "lucide-react";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import { Moon, Sun } from "lucide-react";
 
+/** Switches between dark and light, with rings spreading from it. */
 export function ThemeToggle() {
-  const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  const current = mounted ? (theme ?? "system") : "system";
-  const Icon = current === "light" ? Sun : current === "dark" ? Moon : Monitor;
+  const { resolvedTheme, setTheme } = useTheme();
+  const toggle = (event: React.MouseEvent<HTMLButtonElement>) => {
+    const next = resolvedTheme === "dark" ? "light" : "dark";
+    const root = document.documentElement;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (still || !document.startViewTransition) {
+      setTheme(next);
+      return;
+    }
+    const box = event.currentTarget.getBoundingClientRect();
+    root.style.setProperty("--wipe-x", `${box.left + box.width / 2}px`);
+    root.style.setProperty("--wipe-y", `${box.top + box.height / 2}px`);
+    root.classList.add("wiping");
+    const change = document.startViewTransition(() => {
+      flushSync(() => setTheme(next));
+      root.classList.toggle("dark", next === "dark");
+      root.classList.toggle("light", next === "light");
+    });
+    change.finished.finally(() => root.classList.remove("wiping"));
+  };
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <button
-          type="button"
-          className="theme-trigger"
-          aria-label="Change theme"
-        >
-          <Icon size={17} />
-        </button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="theme-menu">
-        <DropdownMenuRadioGroup value={current} onValueChange={setTheme}>
-          <DropdownMenuRadioItem value="light">
-            <Sun size={15} />
-            light
-          </DropdownMenuRadioItem>
-          <DropdownMenuRadioItem value="dark">
-            <Moon size={15} />
-            dark
-          </DropdownMenuRadioItem>
-          <DropdownMenuRadioItem value="system">
-            <Monitor size={15} />
-            device
-          </DropdownMenuRadioItem>
-        </DropdownMenuRadioGroup>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <button
+      type="button"
+      className="icon-button theme-button"
+      onClick={toggle}
+      aria-label="Switch between dark and light"
+    >
+      <Sun size={19} />
+      <Moon size={19} />
+    </button>
   );
 }

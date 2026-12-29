@@ -1,0 +1,228 @@
+/* Pill buttons that stand off the page and press in. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 19px;
+  overflow: hidden;
+  border-radius: 99px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition:
+    box-shadow 0.25s,
+    transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1),
+    filter 0.25s,
+    background-color 0.25s,
+    color 0.25s,
+    translate 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.btn:active {
+  transform: scale(0.965);
+  transition-duration: 0.06s;
+}
+.btn svg {
+  flex-shrink: 0;
+  transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.btn:hover .lucide-arrow-up-right {
+  transform: translate(2px, -2px);
+}
+.btn:hover .lucide-arrow-down {
+  transform: translateY(3px);
+}
+.btn:hover .lucide-arrow-left {
+  transform: translateX(-3px);
+}
+.btn:hover :is(.lucide-message-circle, .lucide-mail) {
+  transform: rotate(-10deg) scale(1.12);
+}
+.btn-large {
+  min-height: 56px;
+  padding: 0 28px;
+  gap: 11px;
+  font-size: 17px;
+}
+.btn-primary {
+  background: linear-gradient(#34343a, #131315);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    0 0 0 1px #0c0c0e,
+    0 14px 26px -12px rgb(0 0 0 / 0.55);
+}
+.dark .btn-primary {
+  background: linear-gradient(#ffffff, #cfcfd3);
+  color: #111113;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 -2px 0 rgb(0 0 0 / 0.12),
+    0 0 34px -4px rgb(255 255 255 / 0.36);
+}
+.btn-primary:hover {
+  filter: brightness(1.08);
+}
+.dark .btn-primary:hover {
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 -2px 0 rgb(0 0 0 / 0.12),
+    0 0 50px 0 rgb(255 255 255 / 0.46);
+}
+.btn-secondary {
+  background: linear-gradient(#ffffff, #f3f3f1);
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.12),
+    0 10px 20px -14px rgb(0 0 0 / 0.5);
+}
+.dark .btn-secondary {
+  background: linear-gradient(rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.06));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    inset 0 0 0 1px rgb(255 255 255 / 0.12);
+}
+.btn-secondary:hover {
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.3),
+    0 14px 24px -14px rgb(0 0 0 / 0.6);
+}
+.dark .btn-secondary:hover {
+  background: linear-gradient(rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.1));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    inset 0 0 0 1px rgb(255 255 255 / 0.24);
+}
+.btn-quiet {
+  padding: 0 14px;
+  color: var(--soft);
+}
+.btn-quiet:hover {
+  background: var(--line);
+  color: var(--foreground);
+}
+/* A streak of light crosses the button. */
+.btn:is(.btn-primary, .btn-secondary)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 36%, rgb(255 255 255 / 0.3) 50%, transparent 64%);
+  translate: -110% 0;
+  pointer-events: none;
+}
+.dark .btn-primary::after {
+  background: linear-gradient(105deg, transparent 36%, rgb(0 0 0 / 0.13) 50%, transparent 64%);
+}
+.btn:is(.btn-primary, .btn-secondary):hover::after {
+  translate: 110% 0;
+  transition: translate 0.75s cubic-bezier(0.3, 0.6, 0.3, 1);
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: var(--soft);
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+.icon-button:hover {
+  background: var(--line);
+  color: var(--foreground);
+}
+.theme-button svg {
+  grid-area: 1 / 1;
+  transition:
+    transform 0.6s cubic-bezier(0.3, 1.5, 0.5, 1),
+    opacity 0.3s;
+}
+.theme-button .lucide-moon,
+.dark .theme-button .lucide-sun {
+  opacity: 0;
+  transform: rotate(-110deg) scale(0.3);
+}
+.dark .theme-button .lucide-moon {
+  opacity: 1;
+  transform: none;
+}
+
+.social-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.social-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  background: var(--line);
+  transition:
+    transform 0.35s cubic-bezier(0.2, 1.6, 0.4, 1),
+    background-color 0.25s,
+    color 0.25s,
+    box-shadow 0.25s;
+}
+.social-button:hover,
+.social-button:focus-visible {
+  transform: translateY(-5px);
+  background: color-mix(in srgb, var(--brand) 20%, transparent);
+  color: var(--brand);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--brand) 55%, transparent),
+    0 12px 22px -10px color-mix(in srgb, var(--brand) 60%, transparent);
+}
+.tip {
+  position: absolute;
+  bottom: calc(100% + 9px);
+  left: 50%;
+  padding: 5px 10px;
+  border-radius: 9px;
+  background: var(--foreground);
+  color: var(--background);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 6px) scale(0.9);
+  transition:
+    opacity 0.18s,
+    transform 0.25s cubic-bezier(0.2, 1.4, 0.4, 1);
+  pointer-events: none;
+}
+:is(:hover, :focus-visible) > .tip,
+[data-copied] > .tip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.brand-sheet {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.brand-icon {
+  flex-shrink: 0;
+  fill: currentColor;
+}
+.flag {
+  display: inline-block;
+  width: 21px;
+  height: 14px;
+  border-radius: 2px;
+  vertical-align: -1px;
+  box-shadow: 0 0 0 1px rgb(128 128 128 / 0.35);
+}

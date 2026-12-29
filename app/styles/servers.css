@@ -1,0 +1,73 @@
+.servers-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: center;
+  gap: 24px;
+}
+.servers-head .section-note {
+  margin-top: 20px;
+}
+.servers-item {
+  height: 330px;
+}
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 26px;
+}
+.timeline > li {
+  position: relative;
+  padding: 34px 20px 0 0;
+}
+/* The line, and a pixel on it for every year. */
+.timeline > li::after {
+  content: "";
+  position: absolute;
+  inset: 5px 0 auto;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, var(--accent) 0 6px, transparent 6px 14px);
+  opacity: 0.55;
+}
+.timeline > li::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  z-index: 1;
+  width: 15px;
+  height: 15px;
+  background: var(--accent);
+  box-shadow: 0 0 26px color-mix(in srgb, var(--accent) 80%, transparent);
+}
+.timeline-year {
+  font-family: var(--font-unbounded), sans-serif;
+  font-size: clamp(26px, 3vw, 42px);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}
+.timeline ul {
+  margin-top: 12px;
+}
+.timeline ul li {
+  color: var(--soft);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.75;
+  transition: color 0.2s;
+}
+.timeline ul li:hover {
+  color: var(--foreground);
+}
+@media (max-width: 860px) {
+  .servers-head {
+    grid-template-columns: 1fr;
+  }
+  .servers-item {
+    height: 250px;
+  }
+  .timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 40px;
+    margin-top: 10px;
+  }
+}

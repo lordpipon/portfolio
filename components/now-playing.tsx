@@ -1,13 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { Song } from "@/lib/live";
 
-type Song = { title: string; artist: string } | null;
-
-/** The radio's current song, refreshed only while the card is on screen. */
-export function NowPlaying() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [song, setSong] = useState<Song>(null);
+/** The radio's current song, refreshed only while the element is on screen. */
+export function useSong<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  const [song, setSong] = useState<Song | null>(null);
   useEffect(() => {
     if (!ref.current) return;
     let timer = 0;
@@ -16,7 +15,7 @@ export function NowPlaying() {
       if (document.hidden) return;
       try {
         const response = await fetch("/api/radio");
-        const next: Song = response.ok ? await response.json() : null;
+        const next: Song | null = response.ok ? await response.json() : null;
         if (!gone) setSong(next);
       } catch {
         if (!gone) setSong(null);
@@ -38,13 +37,26 @@ export function NowPlaying() {
       watch.disconnect();
     };
   }, []);
+  return { ref, song };
+}
+
+export function Equaliser({ bars = 4 }: { bars?: number }) {
+  return (
+    <span className="equaliser" aria-hidden="true">
+      {Array.from({ length: bars }, (_, i) => (
+        <i key={i} />
+      ))}
+    </span>
+  );
+}
+
+export function NowPlaying() {
+  const { ref, song } = useSong<HTMLDivElement>();
   return (
     <div className="now-playing" ref={ref}>
       {song && (
         <>
-          <span className="equaliser" aria-hidden="true">
-            <i /><i /><i /><i />
-          </span>
+          <Equaliser />
           <span>
             Now playing: <strong>{song.title}</strong>
             {song.artist && ` by ${song.artist}`}

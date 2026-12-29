@@ -1,0 +1,116 @@
+.site-nav {
+  position: fixed;
+  inset: 16px 0 auto;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.site-nav nav {
+  pointer-events: auto;
+  border-radius: 33px;
+  background: color-mix(in srgb, var(--card-solid) 92%, transparent);
+  backdrop-filter: blur(20px) saturate(1.5);
+  box-shadow:
+    var(--card-edge),
+    0 18px 40px -20px rgb(0 0 0 / 0.5);
+}
+.nav-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 64px;
+  padding: 0 11px 0 22px;
+}
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-family: var(--font-unbounded), sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.nav-links {
+  position: relative;
+  display: flex;
+  margin-left: 6px;
+}
+.nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 15px;
+  border-radius: 99px;
+  color: var(--soft);
+  font-size: 15.5px;
+  font-weight: 500;
+  transition: color 0.25s;
+}
+.nav-link:hover,
+.nav-link[aria-current] {
+  color: var(--foreground);
+}
+.nav-pill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 99px;
+  background: linear-gradient(rgb(0 0 0 / 0.05), rgb(0 0 0 / 0.08));
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1);
+  transition:
+    transform 0.55s cubic-bezier(0.3, 1.35, 0.5, 1),
+    width 0.45s cubic-bezier(0.3, 1.2, 0.5, 1);
+}
+.dark .nav-pill {
+  background: linear-gradient(rgb(255 255 255 / 0.18), rgb(255 255 255 / 0.08));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.25),
+    inset 0 0 0 1px rgb(255 255 255 / 0.14),
+    0 0 26px -4px rgb(255 255 255 / 0.3);
+}
+.menu-button {
+  display: none;
+}
+.nav-sheet {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px 14px 16px;
+  animation: sheet 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.nav-sheet .nav-link {
+  min-height: 50px;
+  font-size: 17px;
+}
+.nav-sheet .nav-link[aria-current] {
+  background: var(--line);
+}
+@keyframes sheet {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+@media (max-width: 1020px) {
+  .site-nav {
+    inset: 12px 18px auto;
+  }
+  .site-nav nav {
+    width: min(100%, 520px);
+  }
+  .nav-links {
+    display: none;
+  }
+  .wordmark {
+    margin-right: auto;
+  }
+  .nav-row {
+    gap: 4px;
+    height: 60px;
+    padding-left: 20px;
+  }
+  .menu-button {
+    display: grid;
+  }
+}

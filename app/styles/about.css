@@ -1,0 +1,92 @@
+.topics {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 18px;
+}
+.topic {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 34px;
+  min-height: 264px;
+  padding: 30px;
+  grid-column: span 4;
+}
+.topic:nth-child(1),
+.topic:nth-child(6) {
+  grid-column: span 5;
+}
+.topic:nth-child(3),
+.topic:nth-child(4) {
+  grid-column: span 3;
+}
+/* The two wide ones keep their text left and a big picture right. */
+.topic:nth-child(1) .pixel-icon,
+.topic:nth-child(6) .pixel-icon {
+  position: absolute;
+  right: 34px;
+  bottom: 30px;
+  --pixel: 11px !important;
+}
+.topic:nth-child(1),
+.topic:nth-child(6) {
+  justify-content: flex-end;
+}
+.topic:nth-child(1) .topic-text,
+.topic:nth-child(6) .topic-text {
+  max-width: 54%;
+}
+.topic-text strong,
+.topic-text span {
+  display: block;
+}
+.topic-text strong {
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.topic-text span {
+  margin-top: 5px;
+  color: var(--soft);
+  font-size: 17px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+@media (max-width: 960px) {
+  .topic:nth-child(n) {
+    grid-column: span 6;
+  }
+}
+@media (max-width: 700px) {
+  .topics {
+    gap: 12px;
+  }
+  .topic:nth-child(n) {
+    min-height: 214px;
+    padding: 22px;
+    gap: 22px;
+  }
+  .topic:nth-child(1),
+  .topic:nth-child(6) {
+    grid-column: 1 / -1;
+  }
+  .topic:nth-child(1) .pixel-icon,
+  .topic:nth-child(6) .pixel-icon {
+    right: 24px;
+    bottom: 24px;
+    --pixel: 8px !important;
+  }
+  .topic .pixel-icon {
+    --pixel: 4px !important;
+  }
+  .topic .corner-arrow {
+    top: 20px;
+    right: 20px;
+  }
+  .topic-text strong {
+    font-size: 19px;
+  }
+  .topic-text span {
+    font-size: 15.5px;
+  }
+}
