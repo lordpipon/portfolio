@@ -12,9 +12,10 @@ export function Hero() {
       </div>
       <div className="hero-base">
         <div className="hero-copy">
+          <p className="hero-roles">Creator. Builder. Developer.</p>
           <Tagline />
           <p className="hero-lead">
-            I build servers, write configs, and make things I want to use.
+            I love AI tools, Linux, Minecraft servers, and making things I want to use.
           </p>
           <p className="hero-note">The greatest developer you’ve ever seen. Trust.</p>
           <div className="actions">

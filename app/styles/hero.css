@@ -46,6 +46,12 @@
   align-items: end;
   gap: 40px 64px;
 }
+.hero-roles {
+  margin-bottom: 10px;
+  font-size: clamp(18px, 1.6vw, 22px);
+  font-weight: 600;
+  line-height: 1.4;
+}
 .tagline {
   font-family: var(--font-unbounded), var(--font-onest), sans-serif;
   font-size: clamp(20px, 2.35vw, 33px);

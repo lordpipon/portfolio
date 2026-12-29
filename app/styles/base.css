@@ -76,8 +76,14 @@
     outline-offset: 4px;
   }
   ::selection {
-    background: var(--gold);
-    color: #131315;
+    background: var(--foreground);
+    color: var(--background);
+  }
+  /* The dots draw these words, so selecting the hidden text shows a big box. */
+  [data-dots-stage],
+  [data-dots-end] {
+    -webkit-user-select: none;
+    user-select: none;
   }
 }
 
