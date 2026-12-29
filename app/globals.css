@@ -356,6 +356,8 @@
 .work-full .work-visual { height: auto; aspect-ratio: 1582 / 700; margin: 0 38px; border-radius: 16px 16px 0 0; }
 .work-item:hover .work-visual { transform: translateY(-6px); }
 .work-item .work-visual { margin-bottom: -8px; }
+/* Shows the entire screenshot, for pages with something at the bottom. */
+.work-full .work-whole { aspect-ratio: 1877 / 922; margin-bottom: 38px; border-radius: 16px; }
 .work-visual img { object-fit: cover; object-position: left top; }
 .work-narrow .work-visual img { object-position: center; }
 .more-projects { margin-top: 28px; }
@@ -498,6 +500,7 @@ footer p { font-size: 16px; font-weight: 650; letter-spacing: -.035em; }
   .work-wide, .work-narrow { grid-column: 1 / -1; }
   .work-info, .work-full .work-info { flex-direction: column; align-items: stretch; padding: 24px 22px; }
   .work-full .work-visual { height: 230px; aspect-ratio: auto; margin: 0 0 -8px 22px; border-radius: 12px 0 0; }
+  .work-full .work-whole { height: auto; aspect-ratio: 1877 / 922; margin: 0 22px 22px; border-radius: 10px; }
   .work-visual { height: 230px; margin-left: 22px; }
   .work-links .btn { min-height: 44px; }
   .more-projects { width: 100%; }
