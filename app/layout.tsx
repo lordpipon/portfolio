@@ -4,8 +4,8 @@ import { Onest } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 
 import "./globals.css";
-import { DepthEffects } from "@/components/depth-effects";
 import { DustField } from "@/components/dust-field";
+import { MotionEffects } from "@/components/motion-effects";
 
 const onest = Onest({
   subsets: ["latin", "latin-ext"],
@@ -38,7 +38,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <DustField />
-          <DepthEffects />
+          <MotionEffects />
           {children}
         </ThemeProvider>
       </body>

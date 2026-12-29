@@ -63,6 +63,7 @@ function startDust(canvas: HTMLCanvasElement): (() => void) | null {
 
   const root = document.documentElement;
   const word = document.querySelector<HTMLElement>("[data-dust-word]");
+  const ending = document.querySelector<HTMLElement>("[data-dust-end]");
   const stage = word?.closest<HTMLElement>("[data-dust-stage]") ?? word;
 
   let width = 0;
@@ -73,6 +74,9 @@ function startDust(canvas: HTMLCanvasElement): (() => void) | null {
   let grains = 0; // grains that form pictures; the rest only float
   let total = 0;
   let shape: DustShape = "word";
+  let endHome: Float32Array | null = null;
+  let endTop = 0;
+  let endHeight = 1;
   const homes = new Map<DustShape, Float32Array>();
   let home: Float32Array = new Float32Array(0);
   // x, y, size, alpha for the graphics card, then what only the motion needs.
@@ -91,6 +95,21 @@ function startDust(canvas: HTMLCanvasElement): (() => void) | null {
     return ctx;
   };
 
+  /** Grain places for an element's text, in page coordinates. */
+  const writeOut = (element: HTMLElement) => {
+    const box = element.getBoundingClientRect();
+    const ctx = paint(box.width + PAD * 2, box.height + PAD * 2, (c) =>
+      paintText(c, element, PAD),
+    );
+    if (!ctx) return null;
+    const points = scatter(ctx, grains);
+    for (let i = 0; i < grains; i++) {
+      points[i * 2] += box.left + window.scrollX - PAD;
+      points[i * 2 + 1] += box.top + window.scrollY - PAD;
+    }
+    return points;
+  };
+
   /** Where every grain belongs, in page coordinates. */
   const homeFor = (name: DustShape) => {
     const saved = homes.get(name);
@@ -100,13 +119,10 @@ function startDust(canvas: HTMLCanvasElement): (() => void) | null {
     let top = box.top + window.scrollY;
     let points: Float32Array;
     if (name === "word") {
-      const ctx = paint(box.width + PAD * 2, box.height + PAD * 2, (c) =>
-        paintText(c, word, PAD),
-      );
-      if (!ctx) return home;
-      points = scatter(ctx, grains);
-      left -= PAD;
-      top -= PAD;
+      const written = writeOut(word);
+      if (!written) return home;
+      homes.set(name, written);
+      return written;
     } else {
       const size = Math.min(box.height, box.width, 520);
       const ctx = paint(size, size, (c) => paintShape(name, c, size, dark));
@@ -173,6 +189,12 @@ function startDust(canvas: HTMLCanvasElement): (() => void) | null {
     }
     if (before.count) look.set(before.look.subarray(0, before.count * 4));
     home = homeFor(shape);
+    endHome = ending && grains ? writeOut(ending) : null;
+    if (ending) {
+      const end = ending.getBoundingClientRect();
+      endTop = end.top + window.scrollY;
+      endHeight = end.height;
+    }
   };
 
   const pointer = { x: -9999, y: -9999, vx: 0, vy: 0, burst: 0 };
@@ -210,6 +232,10 @@ function startDust(canvas: HTMLCanvasElement): (() => void) | null {
     const moved = nextScroll - scroll;
     scroll = nextScroll;
     const gone = scroll / stageHeight;
+    // Near the foot of the page the same grains write the name once more.
+    const arrived = (scroll + height - endTop) / endHeight;
+    const closing = endHome !== null && gone > 1 && arrived > -1;
+    const places = closing && endHome ? endHome : home;
     const reach = pointer.burst ? REACH * 2.4 : REACH;
     const reachSq = reach * reach;
     const drag = Math.exp(-11 * dt);
@@ -225,11 +251,13 @@ function startDust(canvas: HTMLCanvasElement): (() => void) | null {
       if (forms) {
         // Gathers left to right on arrival, crumbles the same way on scroll.
         const along = i / grains;
-        held = age > 0.1 + along * 0.55 + r * 0.35 && gone < 0.12 + along * 0.3 + r * 0.32;
+        held = closing
+          ? arrived > 0.3 + along * 0.4 + r * 0.2
+          : age > 0.1 + along * 0.55 + r * 0.35 && gone < 0.12 + along * 0.3 + r * 0.32;
         if (!held && look[p + 3] < 0.004 && age > 1.2) {
           // Out of sight: wait just off its place so it can return from there.
-          look[p] = home[i * 2] + (r - 0.5) * 260;
-          look[p + 1] = home[i * 2 + 1] - scroll - 60 - r * 160;
+          look[p] = places[i * 2] + (r - 0.5) * 260;
+          look[p + 1] = places[i * 2 + 1] - scroll - 60 - r * 160;
           vx[i] = vy[i] = 0;
           look[p + 3] = 0;
           continue;
@@ -244,8 +272,8 @@ function startDust(canvas: HTMLCanvasElement): (() => void) | null {
         y -= moved;
         const loose = r > 0.93 ? (r - 0.93) * 330 : 0.7;
         const pull = 46 + r * 50;
-        ax = (home[i * 2] + Math.sin(age * 0.9 + phase) * loose - x) * pull;
-        ay = (home[i * 2 + 1] - scroll + Math.cos(age * 0.7 + phase * 1.7) * loose - y) * pull;
+        ax = (places[i * 2] + Math.sin(age * 0.9 + phase) * loose - x) * pull;
+        ay = (places[i * 2 + 1] - scroll + Math.cos(age * 0.7 + phase * 1.7) * loose - y) * pull;
       } else {
         const depth = forms ? 0.75 : 0.12 + r * 0.4;
         y -= moved * depth;

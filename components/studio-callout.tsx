@@ -15,7 +15,7 @@ export function StudioCallout() {
   };
   const copied = status === "Discord username copied.";
   return (
-    <section className="studio-callout" aria-labelledby="studio-title">
+    <section className="studio-callout" aria-labelledby="studio-title" data-reveal>
       <h2 id="studio-title">Need help creating something?</h2>
       <div className="studio-actions">
         <a
