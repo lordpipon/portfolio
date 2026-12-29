@@ -97,8 +97,8 @@ export const topics: {
     href: "#sway",
   },
   {
-    title: "Small tools",
-    line: "Like GoDucky, for the terminal.",
+    title: "AI tools",
+    line: "Like GoDucky, a coding agent for the terminal.",
     sprite: "terminal",
     accent: "green",
     href: "#goducky",

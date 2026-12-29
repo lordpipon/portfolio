@@ -7,7 +7,7 @@ import type { Picture } from "@/lib/dots/engine";
 const WORDS: [string, Picture][] = [
   ["Minecraft", "block"],
   ["Linux", "penguin"],
-  ["Small tools", "terminal"],
+  ["AI tools", "terminal"],
 ];
 
 /** The line under the name. Each word turns the dots into a picture of it. */
