@@ -105,8 +105,6 @@ export function startDots(
   events: {
     ready: () => void;
     lost: () => void;
-    /** Somebody pressed the name or a picture. */
-    pressed: (x: number, y: number) => void;
   },
 ): Dots | null {
   const gl = canvas.getContext("webgl", { alpha: true, antialias: false });
@@ -701,7 +699,6 @@ export function startDots(
     const target = e.target as Element | null;
     if (target?.closest("a, button, input")) return;
     ripple(e.clientX, e.clientY + scroll, 1);
-    if (overStage(e.clientX, e.clientY)) events.pressed(e.clientX, e.clientY);
     // Poke the cat and it blinks.
     for (const { kind, left, top, width: w, height: h } of screens)
       if (
