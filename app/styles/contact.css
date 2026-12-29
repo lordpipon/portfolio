@@ -1,0 +1,145 @@
+.contact {
+  padding-top: clamp(100px, 12vw, 170px);
+}
+/* The cat looks over the edge of the panel, which covers the rest of it. */
+.contact-cat {
+  width: min(430px, 72vw);
+  aspect-ratio: 428 / 404;
+  margin: 0 5% -118px auto;
+}
+.contact-panel {
+  position: relative;
+  padding: clamp(30px, 6vw, 84px);
+  overflow: hidden;
+  border-radius: 40px;
+  background: var(--panel);
+  box-shadow: var(--card-edge);
+}
+.contact-panel > :not(.contact-rings) {
+  position: relative;
+}
+/* Rings made of dots, opening from the corner. */
+.contact-rings {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 760px;
+  height: 760px;
+  translate: 34% 40%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle closest-side,
+    var(--foreground) 0 36%,
+    color-mix(in srgb, var(--foreground) 34%, transparent) 0 52%,
+    color-mix(in srgb, var(--foreground) 72%, transparent) 0 68%,
+    color-mix(in srgb, var(--foreground) 20%, transparent) 0 84%,
+    color-mix(in srgb, var(--foreground) 46%, transparent) 0 100%
+  );
+  mask-image: radial-gradient(circle, #000 3.7px, transparent 4.3px);
+  mask-size: 12px 12px;
+}
+.contact-panel .section-title {
+  max-width: 11em;
+}
+.contact-note {
+  max-width: 430px;
+  margin-top: 22px;
+  color: var(--soft);
+  font-size: 19px;
+  line-height: 1.55;
+}
+.contact-email {
+  display: inline-block;
+  margin: 44px 0 26px;
+  font-size: clamp(22px, 3.7vw, 46px);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 3px no-repeat;
+  transition: background-size 0.5s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.contact-email:hover {
+  background-size: 100% 3px;
+}
+.contact-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 60px;
+}
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 84px;
+  padding: 16px 20px;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--card-solid) 92%, var(--foreground));
+  text-align: left;
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition:
+    transform 0.35s cubic-bezier(0.2, 1.4, 0.4, 1),
+    box-shadow 0.25s;
+}
+.contact-link:hover {
+  transform: translateY(-4px);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 38%, transparent);
+}
+.contact-link > .brand-icon {
+  color: var(--brand);
+}
+.contact-link > span:not(.only-heard) {
+  min-width: 0;
+  color: var(--soft);
+  font-size: 15px;
+}
+.contact-link strong {
+  display: block;
+  margin-top: 1px;
+  color: var(--foreground);
+  font-size: 17px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.contact-link > svg:last-of-type:not(:first-child) {
+  margin-left: auto;
+  color: var(--soft);
+}
+@media (max-width: 960px) {
+  .contact-rings {
+    width: 600px;
+    height: 600px;
+    translate: 44% 46%;
+  }
+  .contact-links {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    gap: 10px;
+    margin-top: 40px;
+  }
+}
+@media (max-width: 700px) {
+  .contact-cat {
+    margin: 0 auto -84px;
+  }
+  .contact-panel {
+    padding: 34px 22px 206px;
+    border-radius: 30px;
+  }
+  .contact-panel .actions .btn {
+    width: 100%;
+  }
+  .contact-email {
+    margin: 34px 0 22px;
+  }
+  /* A sunrise under the links, where there is room for it. */
+  .contact-rings {
+    right: 50%;
+    width: 480px;
+    height: 480px;
+    translate: 50% 62%;
+  }
+  .contact-links {
+    max-width: none;
+  }
+}

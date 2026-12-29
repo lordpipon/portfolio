@@ -69,7 +69,7 @@ export function MotionEffects() {
         if (event.pointerType !== "mouse") return;
         const { clientX, clientY } = event;
         const card = find(event, "[data-glow]");
-        const button = find(event, ".btn-large");
+        const button = find(event, ".btn-large, .social-button");
         const tilt = find(event, "[data-tilt]");
         if (button !== magnet || tilt !== tilted) letGo();
         if (card) {

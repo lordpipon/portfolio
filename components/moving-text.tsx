@@ -18,12 +18,12 @@ export function RisingTitle({ children, id }: { children: string; id?: string })
   );
 }
 
-/** A statement that lights up word by word as it is scrolled through. */
-export function LitStatement({ children }: { children: string }) {
+/** A heading that lights up word by word as it is scrolled through. */
+export function LitTitle({ children }: { children: string }) {
   const words = children.split(" ");
   return (
-    <p
-      className="about-statement"
+    <h2
+      className="section-title lit"
       data-scrub
       style={{ "--words": words.length } as CSSProperties}
     >
@@ -33,6 +33,20 @@ export function LitStatement({ children }: { children: string }) {
           {word}
         </span>
       ))}
-    </p>
+    </h2>
+  );
+}
+
+/** The row on top of a section: a big title, and a line next to it. */
+export function SectionHead({ title, children }: { title: string; children?: React.ReactNode }) {
+  return (
+    <header className="section-head">
+      <RisingTitle>{title}</RisingTitle>
+      {children && (
+        <p className="section-note" data-reveal>
+          {children}
+        </p>
+      )}
+    </header>
   );
 }

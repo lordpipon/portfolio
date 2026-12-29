@@ -1,0 +1,62 @@
+.pixel-icon {
+  display: block;
+  flex-shrink: 0;
+  width: calc(var(--wide) * var(--pixel));
+  height: calc(var(--tall) * var(--pixel));
+  overflow: visible;
+}
+.px-ink { fill: var(--foreground); }
+.px-a { fill: #a3a3ab; }
+.px-b { fill: #7c7c85; }
+.px-c { fill: #55555c; }
+.px-d { fill: #2c2c31; }
+.dark .px-a { fill: #c4c4cb; }
+.dark .px-b { fill: #8b8b94; }
+.dark .px-c { fill: #5d5d66; }
+.dark .px-d { fill: #3f3f48; }
+.px-W { fill: #ffffff; }
+.px-K { fill: #111114; }
+.px-G { fill: #45e08f; }
+.px-g { fill: #2fae6c; }
+.px-h { fill: #1f7d4d; }
+.px-Y { fill: #ffce3f; }
+.px-R { fill: #ff6b57; }
+.px-V { fill: #a78bfa; }
+.px-P { fill: #ff9fd0; }
+.px-T { fill: #ffce3f; }
+.px-t { fill: #c9971c; }
+
+/* Where each pixel flies in from, and when. Prime steps keep it unordered. */
+.pixel-icon rect {
+  --from-x: 3px;
+  --from-y: -4px;
+  --late: 0.05s;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.pixel-icon rect:nth-child(2n) { --from-x: -4px; --late: 0.12s; }
+.pixel-icon rect:nth-child(3n) { --from-y: 5px; --late: 0.2s; }
+.pixel-icon rect:nth-child(5n) { --from-x: 7px; --from-y: 1px; --late: 0.27s; }
+.pixel-icon rect:nth-child(7n) { --from-x: -1px; --from-y: -8px; --late: 0.02s; }
+.pixel-icon rect:nth-child(11n) { --from-x: -8px; --from-y: 3px; --late: 0.33s; }
+.pixel-icon rect:nth-child(13n) { --from-x: 2px; --from-y: 8px; --late: 0.16s; }
+
+[data-motion="on"] {
+  & .pixel-icon rect {
+    transition:
+      transform 0.75s var(--late) cubic-bezier(0.2, 1.3, 0.4, 1),
+      opacity 0.3s var(--late);
+  }
+  & [data-reveal]:not([data-shown]) .pixel-icon rect {
+    opacity: 0;
+    transform: translate(var(--from-x), var(--from-y)) scale(0.3);
+  }
+  & :is(a, button, .screen-inner):hover .pixel-icon rect {
+    animation: burst 0.7s calc(var(--late) * 0.5) cubic-bezier(0.3, 1.2, 0.5, 1);
+  }
+}
+@keyframes burst {
+  35% {
+    transform: translate(calc(var(--from-x) * 0.24), calc(var(--from-y) * 0.24)) scale(0.86);
+  }
+}

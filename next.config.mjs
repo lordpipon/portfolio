@@ -8,6 +8,10 @@ const nextConfig = {
       },
     ],
   },
+  async redirects() {
+    // The contact page is now a section on the home page.
+    return [{ source: "/contact", destination: "/#contact", permanent: false }];
+  },
 };
 
 export default nextConfig;
