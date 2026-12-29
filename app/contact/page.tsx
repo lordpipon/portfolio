@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import {
   Cloud,
@@ -40,12 +41,6 @@ const socials = [
     icon: Music2,
   },
   {
-    name: "TikTok",
-    handle: "@thinkpad.sh",
-    href: "https://www.tiktok.com/@thinkpad.sh",
-    icon: Music2,
-  },
-  {
     name: "YouTube",
     handle: "@lordpipon",
     href: "https://www.youtube.com/@lordpipon",
@@ -61,12 +56,6 @@ const socials = [
     name: "Steam",
     handle: "@lordpipon",
     href: "https://steamcommunity.com/id/lordpipon/",
-    icon: Gamepad2,
-  },
-  {
-    name: "JobIndustries",
-    handle: "@jobindustries",
-    href: "https://steamcommunity.com/id/jobindustries/",
     icon: Gamepad2,
   },
   {
@@ -101,8 +90,8 @@ export default function ContactPage() {
               <Mail size={18} /> lordpipon@gmail.com
             </a>
           </div>
-          <div className="social-grid">
-            {socials.map((social) => (
+          <div className="social-grid" data-reveal>
+            {socials.map((social, i) => (
               <a
                 key={social.href}
                 href={social.href}
@@ -111,6 +100,7 @@ export default function ContactPage() {
                   : {})}
                 className="social-card"
                 data-glow
+                style={{ "--i": i } as CSSProperties}
               >
                 <social.icon size={19} />
                 <span>

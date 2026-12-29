@@ -6,8 +6,11 @@ import {
   Music2,
   Youtube,
 } from "lucide-react";
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import { DustWords } from "@/components/dust-words";
+import { LitStatement, RisingTitle } from "@/components/moving-text";
+import { NowPlaying } from "@/components/now-playing";
 import { StudioCallout } from "@/components/studio-callout";
 import { Topbar } from "@/components/topbar";
 
@@ -17,7 +20,7 @@ const projects = [
     description: "A cryptocurrency market simulator forked from outpoot/rugplay.",
     href: "https://github.com/lordpipon/catplay",
     liveHref: "https://catplay.org",
-    image: "/projects/catplay.png",
+    image: "/projects/catplay-home.webp",
     alt: "Catplay market simulator interface",
     size: "full",
   },
@@ -47,7 +50,7 @@ const projects = [
     image: "/projects/radio-cafe.webp",
     alt: "lordpipon's radio café with recently played songs and the player",
     size: "full",
-    whole: true,
+    radio: true,
   },
   {
     title: "Darkian Search",
@@ -131,7 +134,6 @@ export default function Home() {
             <div>
               <p>
                 I build servers, write configs, and make things I want to use.
-                Based in Czech Republic.
               </p>
               <div className="hero-actions">
                 <a className="btn btn-primary btn-large" href="#projects">
@@ -151,18 +153,21 @@ export default function Home() {
         </section>
 
         <section id="projects" className="work-section">
-          <h2 className="section-title">Selected work</h2>
+          <RisingTitle>Selected work</RisingTitle>
           <div className="work-grid">
             {projects.map((project) => (
               <article
                 key={project.title}
                 className={`work-item work-${project.size}`}
                 data-glow
+                data-tilt
+                data-reveal
               >
                 <div className="work-info">
                   <div>
                     <h3>{project.title}</h3>
                     <p>{project.description}</p>
+                    {project.radio && <NowPlaying />}
                   </div>
                   <div className="work-links">
                     <a
@@ -187,7 +192,7 @@ export default function Home() {
                     )}
                   </div>
                 </div>
-                <div className={`work-visual${project.whole ? " work-whole" : ""}`}>
+                <div className="work-visual" data-scrub>
                   {project.image ? (
                     <Image
                       src={project.image}
@@ -217,10 +222,10 @@ export default function Home() {
         </section>
 
         <section id="about" className="about-section" aria-label="About">
-          <p className="about-statement">
+          <LitStatement>
             I run Minecraft servers, tinker with Linux, and build small tools.
-          </p>
-          <div className="about-detail">
+          </LitStatement>
+          <div className="about-detail" data-reveal>
             <p>
               I’m a developer based in the Czech Republic. I work on Minecraft
               servers, Linux setups, and web projects. My GitHub includes Sway
@@ -249,15 +254,17 @@ export default function Home() {
         </section>
 
         <section id="skills" className="tools-section">
-          <h2 className="section-title">Tools I use</h2>
+          <RisingTitle>Tools I use</RisingTitle>
           <dl className="tools-list">
             {tools.map((group) => (
-              <div key={group.title}>
+              <div key={group.title} data-reveal>
                 <dt>{group.title}</dt>
                 <dd>
                   <ul>
-                    {group.items.map((tool) => (
-                      <li key={tool}>{tool}</li>
+                    {group.items.map((tool, i) => (
+                      <li key={tool} style={{ "--i": i } as CSSProperties}>
+                        {tool}
+                      </li>
                     ))}
                   </ul>
                 </dd>
@@ -267,10 +274,10 @@ export default function Home() {
         </section>
 
         <section id="servers" className="servers-section">
-          <h2 className="section-title">Minecraft servers</h2>
-          <ol className="timeline">
-            {minecraftTimeline.map((entry) => (
-              <li key={entry.year}>
+          <RisingTitle>Minecraft servers</RisingTitle>
+          <ol className="timeline" data-reveal>
+            {minecraftTimeline.map((entry, i) => (
+              <li key={entry.year} style={{ "--i": i } as CSSProperties}>
                 <span className="timeline-year">{entry.year}</span>
                 <ul>
                   {entry.servers.map((server) => (
@@ -283,8 +290,11 @@ export default function Home() {
         </section>
 
         <StudioCallout />
+        <div className="dust-ending" aria-hidden="true">
+          <p data-dust-end>lordpipon.</p>
+        </div>
         <footer>
-          <p>lordpipon.</p>
+          <p>Based in Czech Republic</p>
           <a href="#home" className="btn btn-secondary btn-small">
             Back to top <ArrowUp size={15} />
           </a>
