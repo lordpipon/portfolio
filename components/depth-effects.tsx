@@ -30,14 +30,24 @@ export function DepthEffects() {
         String(distance > 0 ? window.scrollY / distance : 0),
       );
     };
+    // Cards light up around the pointer.
+    const glow = (event: PointerEvent) => {
+      const card = (event.target as Element).closest?.<HTMLElement>("[data-glow]");
+      if (!card) return;
+      const box = card.getBoundingClientRect();
+      card.style.setProperty("--glow-x", `${event.clientX - box.left}px`);
+      card.style.setProperty("--glow-y", `${event.clientY - box.top}px`);
+    };
     configure();
     progress();
+    window.addEventListener("pointermove", glow, { passive: true });
     reduced.addEventListener("change", configure);
     window.addEventListener("scroll", progress, { passive: true });
     window.addEventListener("resize", progress);
     return () => {
       lenis?.destroy();
       reduced.removeEventListener("change", configure);
+      window.removeEventListener("pointermove", glow);
       window.removeEventListener("scroll", progress);
       window.removeEventListener("resize", progress);
     };

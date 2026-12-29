@@ -13,48 +13,33 @@ export function StudioCallout() {
       setStatus("Copy this username: @piponidlo");
     }
   };
+  const copied = status === "Discord username copied.";
   return (
     <section className="studio-callout" aria-labelledby="studio-title">
-      <div className="studio-intro">
-        <span>Work with me</span>
-        <h2 id="studio-title">
-          Need help
-          <br />
-          creating something?
-        </h2>
-      </div>
-      <div className="studio-options">
+      <h2 id="studio-title">Need help creating something?</h2>
+      <div className="studio-actions">
         <a
-          className="studio-link"
+          className="btn btn-inverse btn-large"
           href="https://studio.lordpipon.com"
           target="_blank"
           rel="noopener noreferrer"
         >
-          <span>
-            Visit my studio<small>studio.lordpipon.com</small>
-          </span>
-          <ArrowUpRight size={32} />
+          Visit my studio <ArrowUpRight size={18} />
         </a>
         <button
           type="button"
-          className="discord-copy"
+          className="btn btn-outline btn-large"
           onClick={copyHandle}
           aria-label="Copy Discord username @piponidlo"
         >
           <MessageCircle size={18} />
-          <span>
-            Discord <strong>@piponidlo</strong>
-          </span>
-          {status === "Discord username copied." ? (
-            <Check size={16} />
-          ) : (
-            <Copy size={16} />
-          )}
+          @piponidlo
+          {copied ? <Check size={16} /> : <Copy size={16} />}
         </button>
-        <p className="copy-status" role="status">
-          {status}
-        </p>
       </div>
+      <p className="copy-status" role="status">
+        {status}
+      </p>
     </section>
   );
 }

@@ -1,61 +1,76 @@
 import {
-  Github,
-  ArrowUpRight,
   ArrowDown,
   ArrowUp,
-  Gamepad2,
-  Monitor,
-  Youtube,
+  ArrowUpRight,
+  Github,
   Music2,
-  MapPin,
+  Youtube,
 } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
-import { Topbar } from "@/components/topbar";
+import { DustWords } from "@/components/dust-words";
 import { StudioCallout } from "@/components/studio-callout";
+import { Topbar } from "@/components/topbar";
 
 const projects = [
   {
     title: "Catplay",
     description: "A cryptocurrency market simulator forked from outpoot/rugplay.",
-    tags: ["Simulation", "Web"],
     href: "https://github.com/lordpipon/catplay",
     liveHref: "https://catplay.org",
-    visual: "cat",
-  },
-  {
-    title: "Server Sway Dotfiles",
-    description:
-      "My personal Sway window manager configuration and dotfiles for a minimal, tiling-based Linux setup.",
-    tags: ["Sway", "Linux", "Dotfiles"],
-    href: "https://github.com/lordpipon/server-swaydots",
-    liveHref: "https://lordpipon.github.io/serverswaydots/",
-    liveLabel: "Docs",
-    visual: "sway",
+    image: "/projects/catplay.png",
+    alt: "Catplay market simulator interface",
+    size: "full",
   },
   {
     title: "GoDucky",
-    description: "An open-source command-line tool.",
-    tags: ["CLI", "Tool"],
+    description:
+      "An open-source AI coding agent for your terminal or browser.",
     href: "https://github.com/go-ducky/cli",
     liveHref: "https://goducky.lordpipon.com",
-    visual: "terminal",
+    image: "/projects/goducky-site.webp",
+    alt: "GoDucky website introducing the open source AI coding agent",
+    size: "wide",
   },
   {
-    title: "Darkian Linux",
-    description: "An organization for Darkian Linux and related projects.",
-    tags: ["Linux", "Organization"],
-    href: "https://github.com/Darkian-Linux/",
-    liveHref: "https://darkian.xyz",
-    visual: "computer",
+    title: "Server Sway Dotfiles",
+    description: "A minimal black Sway setup for servers and server laptops.",
+    href: "https://github.com/lordpipon/server-swaydots",
+    liveHref: "https://lordpipon.github.io/serverswaydots/",
+    liveLabel: "Read the docs",
+    size: "narrow",
   },
   {
     title: "Darkian Search",
     description: "A search engine by Darkian Linux.",
-    tags: ["Search", "Web"],
     href: "https://github.com/Darkian-Linux/DarkianSearch",
     liveHref: "https://search.darkian.xyz",
-    visual: "search",
+    image: "/projects/darkian-search.png",
+    alt: "Darkian Search homepage with its search bar",
+    size: "narrow",
+  },
+  {
+    title: "Darkian Linux",
+    description: "A Linux distro for gamers, built on Debian stable.",
+    href: "https://github.com/Darkian-Linux/",
+    liveHref: "https://darkian.xyz",
+    image: "/projects/darkian-linux.webp",
+    alt: "Darkian Linux homepage: a Linux distro for true gamers",
+    size: "wide",
+  },
+];
+
+const tools = [
+  {
+    title: "Frontend",
+    items: ["HTML", "CSS", "TypeScript", "React", "Next.js", "Tailwind CSS"],
+  },
+  {
+    title: "Programming & Linux",
+    items: ["Python", "C++", "Linux", "Sway", "Git", "GitHub"],
+  },
+  {
+    title: "Servers & deployment",
+    items: ["Docker", "Podman", "Nginx", "Apache", "Minecraft servers"],
   },
 ];
 
@@ -69,6 +84,26 @@ const minecraftTimeline = [
   },
 ];
 
+/** A drawing of the tiled desktop the dotfiles set up. */
+function SwayDesktop() {
+  return (
+    <div className="sway" aria-hidden="true">
+      <div className="sway-bar">
+        <span>1</span>
+        <span>2</span>
+        <i>waybar</i>
+      </div>
+      <div className="sway-tile sway-focus">
+        <b>~</b> swaymsg reload
+        <br />
+        <b>~</b> <u />
+      </div>
+      <div className="sway-tile">foot</div>
+      <div className="sway-tile">fuzzel</div>
+    </div>
+  );
+}
+
 export default function Home() {
   return (
     <>
@@ -78,275 +113,167 @@ export default function Home() {
       <Topbar />
       <main id="main" className="portfolio-shell">
         <section id="home" className="hero">
-          <div className="hero-atmosphere" aria-hidden="true">
-            <div className="hero-grid" />
-            <div className="hero-dust" />
+          <div className="hero-stage" data-dust-stage>
+            <h1 data-dust-word>lordpipon.</h1>
           </div>
-          <p className="hero-location">
-            <MapPin size={14} /> Based in Czech Republic
-          </p>
-          <div className="hero-masthead">
-            <h1>
-              lordpipon<span>.</span>
-            </h1>
-          </div>
-          <div className="hero-composition">
-            <div className="hero-copy">
-              <h2>
-                Minecraft servers, Linux, and small tools.
-              </h2>
+          <div className="hero-copy">
+            <DustWords />
+            <div>
               <p>
                 I build servers, write configs, and make things I want to use.
+                Based in Czech Republic.
               </p>
               <div className="hero-actions">
-                <a className="action-button" href="#projects">
-                  selected work <ArrowDown size={17} />
+                <a className="btn btn-primary btn-large" href="#projects">
+                  See my work <ArrowDown size={18} />
                 </a>
-                <Link className="text-link" href="/contact">
-                  contact <ArrowUpRight size={17} />
-                </Link>
+                <a
+                  className="btn btn-secondary btn-large"
+                  href="https://github.com/lordpipon"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Github size={18} /> GitHub
+                </a>
               </div>
             </div>
           </div>
         </section>
 
         <section id="projects" className="work-section">
-          <div className="section-heading">
-            <div className="work-heading">
-              <h2>Selected work</h2>
-            </div>
-            <a
-              className="text-link"
-              href="https://github.com/lordpipon"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              GitHub <ArrowUpRight size={15} />
-            </a>
-          </div>
+          <h2 className="section-title">Selected work</h2>
           <div className="work-grid">
             {projects.map((project) => (
-              <article key={project.title} className={`work-item work-item-${project.visual}`}>
-                <div className="work-visual">
-                  {project.visual === "sway" ? (
-                    <div className="sway-layout" aria-hidden="true">
-                      <div />
-                      <div />
-                      <div />
-                    </div>
-                  ) : project.visual === "cat" ? (
-                    <Image
-                      className="project-preview"
-                      src="/projects/catplay.png"
-                      alt="Catplay market simulator interface"
-                      fill
-                      sizes="(max-width: 700px) 100vw, 700px"
-                    />
-                  ) : project.visual === "terminal" ? (
-                    <Image
-                      className="project-preview"
-                      src="/projects/goducky.png"
-                      alt="GoDucky chat prompt in Windows Terminal"
-                      fill
-                      sizes="(max-width: 700px) 100vw, 550px"
-                    />
-                  ) : project.visual === "computer" ? (
-                    <Monitor size={76} strokeWidth={1} aria-hidden="true" />
-                  ) : (
-                    <Image
-                      className="project-preview"
-                      src="/projects/darkian-search.png"
-                      alt="Darkian Search homepage with its search bar"
-                      fill
-                      sizes="(max-width: 700px) 100vw, 550px"
-                    />
-                  )}
-                </div>
+              <article
+                key={project.title}
+                className={`work-item work-${project.size}`}
+                data-glow
+              >
                 <div className="work-info">
-                  <div className="work-tags">{project.tags.join(" / ")}</div>
-                  <h3>{project.title}</h3>
-                  <p>{project.description}</p>
+                  <div>
+                    <h3>{project.title}</h3>
+                    <p>{project.description}</p>
+                  </div>
                   <div className="work-links">
-                    {project.liveHref && (
-                      <a
-                        href={project.liveHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Visit ${project.title}`}
-                      >
-                        {project.liveLabel ?? "Visit project"}{" "}
-                        <ArrowUpRight size={16} />
-                      </a>
-                    )}
                     <a
+                      className="btn btn-secondary"
+                      href={project.liveHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${project.liveLabel ?? "Visit"}: ${project.title}`}
+                    >
+                      {project.liveLabel ?? "Visit"} <ArrowUpRight size={16} />
+                    </a>
+                    <a
+                      className="btn btn-quiet"
                       href={project.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`View ${project.title} source code`}
+                      aria-label={`Source: ${project.title}`}
                     >
-                      <Github size={14} /> source
+                      <Github size={16} /> Source
                     </a>
-                    {project.visual === "cat" && (
-                      <a href="/projects/catplay-market.png" target="_blank" rel="noopener noreferrer">
-                        Screenshot <ArrowUpRight size={14} />
-                      </a>
-                    )}
                   </div>
+                </div>
+                <div className="work-visual">
+                  {project.image ? (
+                    <Image
+                      src={project.image}
+                      alt={project.alt ?? ""}
+                      fill
+                      sizes={
+                        project.size === "full"
+                          ? "(max-width: 800px) 100vw, 1200px"
+                          : "(max-width: 800px) 100vw, 800px"
+                      }
+                    />
+                  ) : (
+                    <SwayDesktop />
+                  )}
                 </div>
               </article>
             ))}
           </div>
           <a
-            className="more-projects"
-            href="https://github.com/lordpipon"
+            className="btn btn-secondary btn-large more-projects"
+            href="https://github.com/lordpipon?tab=repositories"
             target="_blank"
             rel="noopener noreferrer"
           >
-            <span>more projects on github</span>
-            <ArrowUpRight size={24} />
+            More projects on GitHub <ArrowUpRight size={18} />
           </a>
         </section>
 
-        <section id="about" className="about-section">
-          <div className="section-heading">
-            <h2>about</h2>
-          </div>
-          <div className="about-body">
+        <section id="about" className="about-section" aria-label="About">
+          <p className="about-statement">
+            I run Minecraft servers, tinker with Linux, and build small tools.
+          </p>
+          <div className="about-detail">
             <p>
-              I run Minecraft servers,
-              <br />
-              tinker with Linux,
-              <br />
-              and build small tools.
+              I’m a developer based in the Czech Republic. I work on Minecraft
+              servers, Linux setups, and web projects. My GitHub includes Sway
+              dotfiles, command-line tools, and projects from Darkian Linux. I
+              also make videos for YouTube and TikTok.
             </p>
-            <div>
-              <p>
-                I’m a developer based in the Czech Republic. I work on Minecraft
-                servers, Linux setups, and web projects. My GitHub includes Sway
-                dotfiles, command-line tools, and projects from Darkian Linux. I
-                also make videos for YouTube and TikTok.
-              </p>
-              <Link className="text-link" href="/contact">
-                Find me elsewhere <ArrowUpRight size={16} />
-              </Link>
+            <div className="about-links">
+              <a
+                className="btn btn-secondary"
+                href="https://www.youtube.com/@lordpipon"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Youtube size={17} /> YouTube
+              </a>
+              <a
+                className="btn btn-secondary"
+                href="https://www.tiktok.com/@lordpipon"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Music2 size={16} /> TikTok
+              </a>
             </div>
           </div>
         </section>
 
-        <section className="videos-section" aria-labelledby="videos-heading">
-          <div className="section-heading">
-            <h2 id="videos-heading">videos, too.</h2>
-          </div>
-          <div className="video-links">
-            <a
-              href="https://www.youtube.com/@lordpipon"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Youtube size={30} strokeWidth={1.2} />
-              <span>
-                YouTube<small>@lordpipon</small>
-              </span>
-              <ArrowUpRight size={22} />
-            </a>
-            <a
-              href="https://www.tiktok.com/@lordpipon"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Music2 size={28} strokeWidth={1.2} />
-              <span>
-                TikTok<small>@lordpipon</small>
-              </span>
-              <ArrowUpRight size={22} />
-            </a>
-          </div>
-        </section>
-
-        <section id="skills" className="skills-section">
-          <div className="section-heading">
-            <h2>tools I use</h2>
-            <a
-              className="text-link"
-              href="https://github.com/lordpipon"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              On GitHub <ArrowUpRight size={15} />
-            </a>
-          </div>
-          <div className="skills-grid">
-            {[
-              {
-                title: "Frontend",
-                description: "Interfaces and web projects.",
-                tools: [
-                  "HTML",
-                  "CSS",
-                  "TypeScript",
-                  "React",
-                  "Next.js",
-                  "Tailwind CSS",
-                ],
-              },
-              {
-                title: "Programming & Linux",
-                description: "Tools, configs, and daily development.",
-                tools: ["Python", "C++", "Linux", "Sway", "Git", "GitHub"],
-              },
-              {
-                title: "Servers & deployment",
-                description: "Running the things I build.",
-                tools: [
-                  "Docker",
-                  "Podman",
-                  "Nginx",
-                  "Apache",
-                  "Minecraft servers",
-                ],
-              },
-            ].map((group) => (
-              <div className="skill-group" key={group.title}>
-                <h3>{group.title}</h3>
-                <p>{group.description}</p>
-                <ul>
-                  {group.tools.map((tool) => (
-                    <li key={tool}>{tool}</li>
-                  ))}
-                </ul>
+        <section id="skills" className="tools-section">
+          <h2 className="section-title">Tools I use</h2>
+          <dl className="tools-list">
+            {tools.map((group) => (
+              <div key={group.title}>
+                <dt>{group.title}</dt>
+                <dd>
+                  <ul>
+                    {group.items.map((tool) => (
+                      <li key={tool}>{tool}</li>
+                    ))}
+                  </ul>
+                </dd>
               </div>
             ))}
-          </div>
+          </dl>
         </section>
 
         <section id="servers" className="servers-section">
-          <div className="section-heading">
-            <h2>minecraft servers</h2>
-            <span>2023 — 2026</span>
-          </div>
-          <div className="server-intro">
-            <Gamepad2 size={24} strokeWidth={1.3} />
-            <p>The servers I’ve worked on over the years.</p>
-          </div>
-          <div className="timeline">
+          <h2 className="section-title">Minecraft servers</h2>
+          <ol className="timeline">
             {minecraftTimeline.map((entry) => (
-              <div key={entry.year} className="timeline-row">
-                <span>{entry.year}</span>
-                <div>
+              <li key={entry.year}>
+                <span className="timeline-year">{entry.year}</span>
+                <ul>
                   {entry.servers.map((server) => (
-                    <span key={server}>{server}</span>
+                    <li key={server}>{server}</li>
                   ))}
-                </div>
-              </div>
+                </ul>
+              </li>
             ))}
-          </div>
+          </ol>
         </section>
+
         <StudioCallout />
         <footer>
-          <Link href="/" className="wordmark">
-            lordpipon.
-          </Link>
-          <a href="#home" className="text-link">
+          <p>lordpipon.</p>
+          <a href="#home" className="btn btn-secondary btn-small">
             Back to top <ArrowUp size={15} />
           </a>
         </footer>
