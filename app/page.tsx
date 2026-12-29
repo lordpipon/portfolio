@@ -40,6 +40,16 @@ const projects = [
     size: "narrow",
   },
   {
+    title: "lordpipon's radio café",
+    description: "An online radio playing random songs, with a public chat.",
+    liveHref: "https://radio.lordpipon.com",
+    liveLabel: "Listen live",
+    image: "/projects/radio-cafe.webp",
+    alt: "lordpipon's radio café with recently played songs and the player",
+    size: "full",
+    whole: true,
+  },
+  {
     title: "Darkian Search",
     description: "A search engine by Darkian Linux.",
     href: "https://github.com/Darkian-Linux/DarkianSearch",
@@ -164,18 +174,20 @@ export default function Home() {
                     >
                       {project.liveLabel ?? "Visit"} <ArrowUpRight size={16} />
                     </a>
-                    <a
-                      className="btn btn-quiet"
-                      href={project.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Source: ${project.title}`}
-                    >
-                      <Github size={16} /> Source
-                    </a>
+                    {project.href && (
+                      <a
+                        className="btn btn-quiet"
+                        href={project.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Source: ${project.title}`}
+                      >
+                        <Github size={16} /> Source
+                      </a>
+                    )}
                   </div>
                 </div>
-                <div className="work-visual">
+                <div className={`work-visual${project.whole ? " work-whole" : ""}`}>
                   {project.image ? (
                     <Image
                       src={project.image}
